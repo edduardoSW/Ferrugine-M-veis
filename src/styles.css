@@ -1,0 +1,217 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =====================================================================
+   MÓVEIS FERRUGINE — Design System v1.0
+   Paleta: Madeira, pátina e luz de tarde
+   Regra 60 · 30 · 10 — Sand · Ink · Rust
+   Tipografia: Lora (display) · Poppins (UI/body) · DejaVu (mono)
+   ===================================================================== */
+
+@theme inline {
+  /* Radius (radius-s 4 · radius-m 10 · radius-l 20 · full 999) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Colors — semantic */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand tokens */
+  --color-ink: var(--ink);
+  --color-rust: var(--rust);
+  --color-latao: var(--latao);
+  --color-sand: var(--sand);
+  --color-areia: var(--areia);
+  --color-sage: var(--sage);
+  --color-paper: var(--paper);
+
+  /* Fonts */
+  --font-display: "Lora", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px oklch(0.2 0.02 40 / 0.06), 0 8px 24px -12px oklch(0.2 0.02 40 / 0.12);
+  --shadow-2: 0 4px 8px oklch(0.2 0.02 40 / 0.08), 0 20px 48px -16px oklch(0.2 0.02 40 / 0.18);
+}
+
+:root {
+  /* Brand palette (Design System v1.0) */
+  --ink: oklch(0.22 0.02 40);              /* #241B16 Ink Walnut */
+  --rust: oklch(0.55 0.13 45);             /* #A8552C Ferrugine Rust */
+  --latao: oklch(0.68 0.09 80);            /* #B7924B Latão Antigo */
+  --sand: oklch(0.955 0.015 80);           /* #F4EEE3 Sand Paper */
+  --areia: oklch(0.915 0.025 80);          /* #E9DFCE Areia Profunda */
+  --sage: oklch(0.55 0.03 130);            /* #6E7A5E Sage */
+  --paper: oklch(1 0 0);                   /* white for product surfaces */
+
+  --radius: 0.625rem;
+
+  /* Shadcn mapping */
+  --background: var(--sand);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--rust);
+  --primary-foreground: oklch(0.98 0.005 80);
+  --secondary: var(--areia);
+  --secondary-foreground: var(--ink);
+  --muted: var(--areia);
+  --muted-foreground: oklch(0.42 0.02 40);
+  --accent: var(--latao);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.86 0.02 70);
+  --input: oklch(0.86 0.02 70);
+  --ring: var(--rust);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+  }
+  h1, h2, h3, h4, h5, .font-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  ::selection {
+    background: var(--rust);
+    color: white;
+  }
+}
+
+/* Keyframes */
+@keyframes ferr-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ferr-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ferr-scale-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ferr-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@utility reveal {
+  opacity: 0;
+  animation: ferr-fade-up 900ms cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@utility reveal-slow {
+  opacity: 0;
+  animation: ferr-fade-in 1400ms ease-out forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@utility hero-zoom {
+  animation: ferr-scale-in 1600ms cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+/* Eyebrow — small caps label used across sections */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-rust);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Thin rule used before eyebrows */
+@utility rule-lead {
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+    vertical-align: middle;
+  }
+}
+
+/* Hover elevation for cards */
+@utility card-lift {
+  transition: transform 420ms cubic-bezier(0.2, 0.6, 0.2, 1),
+              box-shadow 420ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/* Underline animated link */
+@utility link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 480ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Image kenburns for editorial hover */
+@utility img-ken {
+  transition: transform 1200ms cubic-bezier(0.2, 0.6, 0.2, 1),
+              filter 800ms ease;
+  &:hover {
+    transform: scale(1.04);
+  }
+}
